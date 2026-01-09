@@ -1,0 +1,105 @@
+<div class="container">
+  <!-- Left Side: Medicine List -->
+  <div class="medicine-list">
+    <h2>Medicine Inventory</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Barcode No</th>
+          <th>Product Name</th>
+          <th>M.R.P</th>
+          <th>QTY</th>
+          <th>Rate</th>
+          <th>GST%</th>         
+          <th>Discount%</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let med of medicines">
+          <td>{{ med.id }}</td>
+          <td>{{med.barcode}}</td>
+          <td>{{ med.name }}</td>
+          <td>{{ med.price }}</td>
+          <td>{{ med.stock }}</td>
+          <td>{{med.sellingprice}}</td>
+          <td>{{med.gstPercent}}</td>          
+          <td>{{med.discountPercent}}</td>
+          <td>
+            <button (click)="editMedicine(med)">✏</button>
+            <button (click)="deleteMedicine(med.id)">🗑</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  <!-- Pagination Controls -->
+  <div class="pagination-controls">
+    <button (click)="prevPage()" [disabled]="currentPage === 0">⬅ Prev</button>
+    <span> Page {{ currentPage + 1 }} of {{ totalPages }} </span>
+    <button (click)="nextPage()" [disabled]="currentPage >= totalPages - 1">Next ➡</button>
+  </div>
+  </div>
+
+  <!-- Right Side: Add Medicine Form -->
+  <div class="medicine-form">
+    <button class="add-btn" (click)="toggleAddForm()">➕ Add</button>
+    
+    <!-- Collapsible Form -->
+    <div class="collapse" [ngClass]="{'show': showAddForm}">
+      <form (submit)="saveMedicine()">
+        <h3>Add New Medicine</h3>
+        <div class="row">
+          <div class="col-md-4">
+            <label>Barcode No</label>
+            <input type="text" class="form-control" [(ngModel)]="medicine.barcode" name="Barcode">
+          </div>
+          <div class="col-md-4">
+            <label>Manufacturer</label>
+            <input type="text" class="form-control" [(ngModel)]="medicine.brand" name="manufacturer">
+          </div>  
+          <div class="col-md-4">
+            <label>Product Name</label>
+            <input type="text" class="form-control" [(ngModel)]="medicine.name" name="name" required>
+          </div>
+          <div class="col-md-4">
+            <label>Package</label>
+            <input type="text" class="form-control" [(ngModel)]="medicine.package" name="batch" required>
+          </div>
+          <div class="col-md-4">
+            <label>Batch</label>
+            <input type="text" class="form-control" [(ngModel)]="medicine.batchNo" name="batch" required>
+          </div>
+          <div class="col-md-4">
+            <label>Expiry Date</label>
+            <input type="date" class="form-control" [(ngModel)]="medicine.expiryDate" name="expiryDate" required>
+          </div> 
+          <div class="col-md-4">
+            <label>M.R.P</label>
+            <input type="number" class="form-control" [(ngModel)]="medicine.price" name="price" required>
+          </div>          
+        </div>
+        <div class="row mt-3">
+          <div class="col-md-4">
+            <label>QTY</label>
+            <input type="number" class="form-control" [(ngModel)]="medicine.stock" name="stock" required>
+          </div>
+          <div class="col-md-4">
+            <label>Rate</label>
+            <input type="number" class="form-control" [(ngModel)]="medicine.sellingprice" name="sellingprice" required>
+          </div>
+                          
+          <div class="col-md-4">
+            <label>GST%</label>
+            <input type="text" class="form-control" [(ngModel)]="medicine.gstPercent" name="gstPercent">
+          </div>
+          <div class="col-md-4">
+            <label>Discount%</label>
+            <input type="text" class="form-control" [(ngModel)]="medicine.discountPercent" name="discountPercent">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-3">Save Medicine</button>
+      </form>
+    </div>
+  </div>
+</div>

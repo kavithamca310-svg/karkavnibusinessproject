@@ -1,0 +1,79 @@
+<div class="d-flex dashboard-container">    
+    <div class="container mt-4">
+      <div class="row">
+        <div class="col-md-3">
+          <div class="card text-center p-3 shadow-sm border-primary">
+            <h5 class="text-primary"><i class="fa fa-dollar-sign"></i>Sales</h5>
+            <h6>Total Sales</h6><p class="fs-4 fw-bold">{{totalSales}}</p>
+            <h6>Today Sales</h6><p class="fs-4 fw-bold">{{todaySales}}</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card text-center p-3 shadow-sm border-success">
+            <h5 class="text-success"><i class="fa fa-users"></i> Total Customers</h5>
+            <p class="fs-4 fw-bold">{{totalCustomers}}</p>
+          </div>
+        </div>
+       <!-- <div class="col-md-3">
+          <div class="card text-center p-3 shadow-sm border-info">
+            <h5 class="text-info"><i class="fas fa-chart-line"></i> Total Profit</h5>
+            <p class="fs-4 fw-bold">$7,000</p>
+          </div>
+        </div>-->
+        <div class="col-md-3">
+          <div class="card text-center p-3 shadow-sm border-danger">
+            <h5 class="text-danger"><i class="fas fa-exclamation-triangle"></i> Out of Stock</h5>
+            <p class="fs-4 fw-bold">{{OutOfStocksAsOnToday}} Items</p>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-4">
+        <div class="col-md-6">
+          <h5 class="text-warning">Expiring Soon</h5>
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th>Medicine Name</th>
+                <th>Expiry Date</th>
+                <th>Days Left</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr  *ngFor="let expiringMedicine of expiringMedicineList">
+                <td>{{expiringMedicine.name }}</td>
+                <td>{{expiringMedicine.expiryDate}}</td>
+                <td>{{getDateDifference(expiringMedicine.expiryDate)}}</td>
+              </tr>
+              </tbody>
+          </table>
+          <div class="pagination-controls">
+            <button (click)="prevPage()" [disabled]="currentPage === 0">⬅ Prev</button>
+            <span> Page {{ currentPage + 1 }} of {{ totalPages }} </span>
+            <button (click)="nextPage()" [disabled]="currentPage >= totalPages - 1">Next ➡</button>
+          </div>
+        </div>
+        <div class="col-md-6">
+            <h5 class="text-warning">Stock list(less than 10)</h5>
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>Medicine Name</th>
+                  <th>No of tablets</th>
+                 </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let stocks of lessthan10stockmedicines">
+                  <td>{{stocks.name}}</td>
+                  <td>{{stocks.stock}}</td>
+                </tr>
+                </tbody>
+            </table>
+            <div class="pagination-controls">
+              <button (click)="stockprevPage()" [disabled]="stockcurrentPage === 0">⬅ Prev</button>
+              <span> Page {{ stockcurrentPage + 1 }} of {{ stocktotalPages }} </span>
+              <button (click)="stocknextPage()" [disabled]="stockcurrentPage >= stocktotalPages - 1">Next ➡</button>
+            </div>
+          </div>
+    </div>  
+  </div>
+  </div>

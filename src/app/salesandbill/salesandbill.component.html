@@ -1,0 +1,143 @@
+<div class="container">
+    <!-- Left Side: Search & Medicine List -->
+    <div class="medicine-section">
+      <!-- Sticky Search Box -->
+      <div class="sticky-search">
+      <!-- <div class="scanner-container">
+       <div id="reader" style="width: 300px;"></div>
+       </div>-->
+     <input
+    id="barcode-input"
+    placeholder="Search by Barcode"
+    type="text"
+    [(ngModel)]="barcode"
+    (change)="onBarcodeScanned()"
+    autocomplete="off"
+    autofocus
+  />
+
+      <input type="text" [(ngModel)]="searchQuery" (input)="onSearchChange()" placeholder="Search by Name" />
+     
+      </div>  
+      <!-- Medicine List -->
+      <ul *ngIf="searchResults.length > 0">
+        <li *ngFor="let medicine of searchResults" (click)="addToInvoice(medicine)">
+          {{ medicine.name }} - RS {{ medicine.price }}
+        </li>
+      </ul>
+
+      <table>
+        <thead>
+          <tr>
+            <th>SNO</th>
+            <th>PRODUCT DESCRIPTION</th>
+            <th>BATCH</th>
+            <th>EXP</th>
+            <th>QTY</th>
+            <th>GST%</th>
+            <th style="display:none">GST Amount</th>
+            <th style="display:none">CGST Amount</th>
+            <th style="display:none">SGST Amount</th>
+            <th style="display:none">Discount%</th>           
+            <th >MRP</th>
+            <th>Discount</th>
+            <th>Amount</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let med of selectedMedicines; let i = index">
+            <td>{{i+1}}</td>
+            <td>{{ med.name }}</td>
+            <td>{{med.batchNo}}</td>
+            <td>{{med.expiryDate}}</td>
+            <td>
+              <input type="number" [(ngModel)]="med.stock" (change)="updateQuantity(med, med.stock)" min="1" />
+            </td>
+            <td>{{ med.gstPercent}}.00</td>
+            <td style="display:none">{{ calculateGST(med) | currency }}</td>
+            <td style="display:none">{{ calculateCGST(med) | currency }}</td>
+            <td style="display:none">{{ calculateSGST(med) | currency }}</td>
+            <td style="display:none">{{med.discountPercent}}.00</td>           
+            <td>{{ med.price }}</td>
+            <td>{{calculateDiscountAmount(med)}}</td>
+            <td>{{(med.price*med.stock)-calculateDiscountAmount(med)}}</td>
+            <td>
+              <button class="remove-btn" (click)="removeFromInvoice(med.id)">🗑️</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  
+    <!-- Right Side: Invoice Section -->
+    <div class="invoice-section">
+      <div class="customer-section">
+        <label for="search">Search Customer:</label>
+        <input
+          type="text"
+          id="search"
+          [(ngModel)]="searchText"
+          (input)="onSearchCustomerChange()"
+          placeholder="Type to search..."
+          autocomplete="off"
+        />
+        <ul *ngIf="showDropdown" class="search-results">
+          <li *ngFor="let customer of filteredCustomers" (click)="selectCustomer(customer)">
+            {{ customer.patientName }}
+          </li>
+        </ul>  
+        <p *ngIf="selectedCustomer">Mobile No: {{ selectedCustomer.mobileNo }}</p>
+      </div>
+   <!--   <div class="customer-section">
+        <input type="text" [(ngModel)]="mobileNumber"  (keyup.enter)="searchCustomer()" placeholder="Enter Mobile Number" />
+        <p><strong>Customer Name:</strong> {{ customerName }}</p>
+        </div>  -->
+      <table class="invoice-table" style="display: none;">
+        <thead>
+          <tr>
+            <th>Medicine</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let med of selectedMedicines">
+            <td>{{ med.name }}</td>
+            <td>{{ med.stock }}</td>
+            <td>{{ med.price }}</td>
+            <td>{{med.price*med.stock}}</td>
+          </tr>
+        </tbody>
+      </table>
+  
+      <div class="total-amount">
+        <td colspan="6"><strong>Total Amount (Including GST):</strong></td>
+        <td>{{ totalAmount }}</td>
+      </div>
+      <div class="total-amount">
+        <td colspan="6"><strong>CGST:</strong></td>
+        <td>{{ cgstAmount | currency }}</td>
+      </div>
+      <div class="total-amount">
+        <td colspan="6"><strong>SGST:</strong></td>
+        <td>{{ sgstAmount | currency }}</td>
+      </div>
+      <div class="total-amount">
+        <td colspan="6"><strong>GST:</strong></td>
+        <td>{{ totalGstAmount | currency }}</td>
+      </div>
+      <!--<div class="total-cost" style="display: none;">
+        <td colspan="6"><strong>GST:</strong></td>
+        <td>{{ totalcost | currency }}</td>
+      </div>-->
+      <div class="button-container">
+        <button class="print-btn" title="Print" (click)="printInvoice()">🖨️</button>        
+        <!--<button (click)="saveInvoice()" class="green-icon" title="Save"> <fa-icon [icon]="faSave"></fa-icon></button>-->
+        <button class="clear-btn" title="Clear" (click)="clearInvoice()">🗑️</button>
+      </div>
+    </div>
+  </div>
+ <!--<app-barcode-scanner (scanSuccess)="onBarcodeScanned($event)"></app-barcode-scanner>-->
+  

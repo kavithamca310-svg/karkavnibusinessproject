@@ -1,0 +1,50 @@
+.report-container {
+    width: 86%;
+    margin: auto;
+    padding: 20px;
+    background-color: #f4f9f9;
+    margin-left:220px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  h2, h3 {
+    color: #2c3e50;
+    text-align: center;
+  }
+  
+  table {
+    width: 60%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    background: white;
+    margin-left: 220px;
+
+  }
+  
+  table, th, td {
+    border: 1px solid #ddd;
+  }
+  
+  th, td {
+    padding: 10px;
+    text-align: left;
+  }
+  
+  th {
+    background-color: #3498db;
+    color: white;
+  }
+  
+  tr:nth-child(even) {
+    background-color: #f2f2f2;
+  }
+  
+  p {
+    font-size: 16px;
+    color: #333;
+    text-align: center;
+  }
+  .pagination-controls{
+    margin-left:230px;
+  }

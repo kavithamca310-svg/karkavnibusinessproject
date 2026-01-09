@@ -1,0 +1,112 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Sidebar Styles */
+  .sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: blueviolet !important;
+    padding-top: 20px;
+  }
+  
+  .sidebar .nav-link {
+    font-size: 16px;
+    padding: 10px;
+    display: block;
+    color: white;
+    transition: 0.3s;
+  }
+  
+  .sidebar .nav-link:hover {
+    background-color: #495057;
+    border-radius: 5px;
+  }
+  
+  /* Dashboard Container */
+  .dashboard-container {
+    margin-left: 250px;
+    padding: 20px;
+  }
+  
+  /* Heading Styling */
+  .fancy-heading {
+    font-size: 2rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+    color: #007bff;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  /* Card Styles */
+  .card {
+    border-radius: 10px;
+    padding: 20px;
+    transition: 0.3s;
+  }
+  
+  .card:hover {
+    transform: scale(1.03);
+  }
+  
+  /* Table Styling */
+  table {
+    width: 100%;
+  }
+  
+  th, td {
+    text-align: center;
+    padding: 10px;
+  }
+  
+  th {
+    background-color: #007bff;
+    color: white;
+  }
+  
+  tr:nth-child(even) {
+    background-color: #f2f2f2;
+  }
+  
+  /* Logout Button */
+  .btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+  }
+  
+  .btn-danger:hover {
+    background-color: #c82333;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background-color: blueviolet;
+    color: white;
+    margin-left:250px;
+    width:1500px;
+  }
+  
+  .logo {
+    height: 50px;
+    margin-left: 457px;
+  }
+  
+  .logout-btn {
+    background-color: green;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  
+  

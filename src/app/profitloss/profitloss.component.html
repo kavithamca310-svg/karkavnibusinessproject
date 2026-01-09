@@ -1,0 +1,39 @@
+<div class="container">
+    <h2>Monthly Profit & Loss Report</h2>
+  
+    <div class="filters">
+      <label>Year:</label>
+      <input type="number" [(ngModel)]="year" min="2000" max="2100">
+  
+      <label>Month:</label>
+      <select [(ngModel)]="month">
+        <option *ngFor="let m of [1,2,3,4,5,6,7,8,9,10,11,12]" [value]="m">{{ m }}</option>
+      </select>
+  
+      <button (click)="fetchProfitLoss()">Generate Report</button>
+    </div>
+  
+    <div *ngIf="report">
+      <table>
+        <tr>
+          <th>Month</th>
+          <th>Total Sales</th>
+          <th>Total Cost</th>
+          <th>Profit/Loss</th>
+        </tr>
+        <tr>
+          <td>{{ report.month }}</td>
+          <td>{{ report.totalSales | currency }}</td>
+          <td>{{ report.totalCost | currency }}</td>
+          <td [ngClass]="{'profit': report.profitLoss > 0, 'loss': report.profitLoss < 0}">
+            {{ report.profitLoss | currency }}
+          </td>
+        </tr>
+      </table>
+    </div>
+  
+    <div *ngIf="errorMessage" class="error">
+      {{ errorMessage }}
+    </div>
+  </div>
+  

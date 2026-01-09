@@ -1,0 +1,6 @@
+<zxing-scanner
+  [formats]="formatsEnabled"
+  [device]="selectedDevice"
+  (camerasFound)="onCamerasFound($event)"
+  (scanSuccess)="onScanSuccess($event)">
+</zxing-scanner>

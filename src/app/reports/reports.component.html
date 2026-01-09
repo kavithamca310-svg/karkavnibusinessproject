@@ -1,0 +1,53 @@
+<div class="report-container">
+  <div>
+    <h3>Expired Medicines</h3>    
+    <table>
+      <tr>
+        <th>Medicine Name</th>
+        <th>Batch No</th>
+        <th>Expiry Date</th>
+      </tr>
+      <tr *ngFor="let medicine of expiredMedicines">
+        <td>{{ medicine.name }}</td>
+        <td>{{ medicine.batchNo }}</td>
+        <td>{{ medicine.expiryDate }}</td>
+      </tr>
+    </table>  
+    <div class="pagination-controls">
+      <button (click)="prevPage()" [disabled]="currentPage === 0">⬅ Prev</button>
+      <span> Page {{ currentPage + 1 }} of {{ totalPages }} </span>
+      <button (click)="nextPage()" [disabled]="currentPage >= totalPages - 1">Next ➡</button>
+    </div>
+    </div>
+    <div style="display: block">
+      <h3>Daily Sales</h3>
+      <table>
+        <tr>
+          <th>Sales Date</th>
+          <th>Total Amount</th>
+        </tr>
+        <tr *ngFor="let dailySale of dailySales">
+          <td>{{ dailySale.saleDate }}</td>
+          <td>{{ dailySale.totalSales }}</td>
+        </tr>
+      </table>  
+      <div class="pagination-controls">
+        <button (click)="stockprevPage()" [disabled]="stockcurrentPage === 0">⬅ Prev</button>
+              <span> Page {{ stockcurrentPage + 1 }} of {{ stocktotalPages }} </span>
+              <button (click)="stocknextPage()" [disabled]="stockcurrentPage >= stocktotalPages - 1">Next ➡</button>
+      </div>
+    </div>
+    <div style="display: block">
+      <h3>Monthly Sales</h3>
+      <table>
+        <tr>
+          <th>Month</th>
+          <th>Total Amount</th>
+        </tr>
+        <tr *ngFor="let monthlySale of monthlySales">
+          <td>{{ monthlySale.monthName }}</td>
+          <td>{{ monthlySale.totalSales }}</td>
+        </tr>
+      </table>  
+      </div>
+     </div>

@@ -1,0 +1,25 @@
+
+<div *ngIf="!isLoginPage()" class="d-flex">
+  <div class="header">
+    <img src="assets/home_page_logo.jpg" alt="Pharmacy Logo" class="logo" />
+    <button (click)="logout()" class="logout-btn">Logout</button>
+  </div>
+    <nav class="sidebar bg-dark text-white p-3 vh-100">
+        <h4 class="text-center">Pharmacy Admin</h4>
+        <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link text-white" routerLink="/homecomponent"><i class="fa fa-chart-line"></i> Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link text-white" routerLink="/customers"><i class="fa fa-user-injured	groups"></i> Customers</a></li>
+          <li class="nav-item"><a class="nav-link text-white" routerLink="/medicinecomponent"><i class="fa fa-pills	medication"></i> Medicines</a></li>
+          <li class="nav-item"><a class="nav-link text-white" routerLink="/salesandbill"><i class="fa fa-file-invoice-dollar	receipt_long"></i> Invoices/Billing</a></li>
+          <li class="nav-item"><a class="nav-link text-white" routerLink="/reportcomponent"><i class="fa fa-chart-bar	analytics"></i> Reports</a></li>
+          <li class="nav-item"><a class="nav-link text-white" routerLink="/profitloss"><i class="fa-solid fa-arrow-trend-up"></i> Profit/Loss Aanlysis</a></li>
+        </ul>
+      </nav>
+  </div>
+  
+  <!-- Main Content -->
+  <div class="content p-4 w-100">
+    <app-loading></app-loading>
+    <router-outlet></router-outlet>
+  </div>
+  
